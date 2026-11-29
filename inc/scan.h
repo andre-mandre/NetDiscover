@@ -35,3 +35,4 @@ NetworkInfo *scan(void);
 // parser.c
 NetworkInterface getInterfaceType(const char *interfaceName);
 void printInterfaceType(const NetworkInterface *iface);
+int cleanNetworkInfo(NetworkInfo *head);

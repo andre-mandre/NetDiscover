@@ -28,8 +28,6 @@ NetworkInfo *scan(void) {
         head = info;
         Next = info;
       }
-      info->ipAddress = malloc(sizeof(struct sockaddr));
-      info->subnetMask = malloc(sizeof(struct sockaddr));
       info->interface = getInterfaceType(it->ifa_name);
       strncpy(info->interfaceName, it->ifa_name,
               sizeof(info->interfaceName) - 1);
@@ -38,6 +36,7 @@ NetworkInfo *scan(void) {
       info->subnetMask = it->ifa_netmask;
     }
   }
+  freeifaddrs(ifap);
   printf("\n-----------------------\n");
   return head;
 }

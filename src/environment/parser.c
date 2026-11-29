@@ -1,4 +1,5 @@
 #include "scan.h"
+#include <ifaddrs.h>
 #include <main.h>
 #include <stdio.h>
 
@@ -48,4 +49,18 @@ char *ifaceEnumToString(const InterfaceType iface_type) {
 void printInterfaceType(const NetworkInterface *iface) {
   printf("Iface-Type: %s\n", ifaceEnumToString(iface->type));
   printf("Iface-Num: %d\n", iface->num);
+}
+
+void freeNetworkInfo(NetworkInfo *info) {
+  free(info);
+}
+
+// Frees all the memory allocated within
+// Network Info struct
+int cleanNetworkInfo(NetworkInfo *head) {
+  NetworkInfo *runner = head;
+  for (NetworkInfo *it = runner->next; it != NULL; it = it->next) {
+    freeNetworkInfo(runner);
+  }
+  return 0;
 }

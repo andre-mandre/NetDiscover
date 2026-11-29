@@ -40,5 +40,6 @@ clean:
 
 fclean: clean
 	rm $(NAME)
+	docker rmi valgrind:1.0
 
 .PHONY: all clean flcean
