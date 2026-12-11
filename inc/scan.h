@@ -38,10 +38,8 @@ NetworkInfo *scan(void);
 NetworkInterface getInterfaceType(const char *interfaceName);
 void printInterfaceType(const NetworkInterface *iface);
 int cleanNetworkInfo(NetworkInfo *head);
-<<<<<<< HEAD
+
 struct sockaddr *calculateNetworkAddress(struct sockaddr *ipAddress,
                                          struct sockaddr *subnetMask);
 struct sockaddr *calculateBroadcastAddress(struct sockaddr *ipAddress,
                                            struct sockaddr *subnetMask);
-=======
->>>>>>> 8384c8eda07afe097a0e86f82f2b6d33ce775380
