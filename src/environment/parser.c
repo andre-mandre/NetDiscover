@@ -3,6 +3,81 @@
 #include <main.h>
 #include <stdio.h>
 
+// Calculates the Networkaddress for a ip Address and a subnet mask combination
+// IP:      192.168.  2.129  →  11000000.10101000.00000010.10000001
+// Mask:    255.255.240.  0  →  11111111.11111111.11110000.00000000
+// AND:                         11000000.10101000.00000000.00000000
+// Network: 192.168.0.0
+struct sockaddr *calculateNetworkAddress(struct sockaddr *ipAddress,
+                                         struct sockaddr *subnetMask) {
+  if (!ipAddress || !subnetMask)
+    return NULL;
+
+  struct sockaddr *networkAddress = malloc(sizeof(struct sockaddr));
+  if (!networkAddress)
+    return NULL;
+
+  if (ipAddress->sa_family == AF_INET && subnetMask->sa_family == AF_INET) {
+    struct sockaddr_in *ip4 = (struct sockaddr_in *)ipAddress;
+    struct sockaddr_in *mask4 = (struct sockaddr_in *)subnetMask;
+    struct sockaddr_in *network4 = (struct sockaddr_in *)networkAddress;
+
+    network4->sin_family = AF_INET;
+    network4->sin_addr.s_addr = ip4->sin_addr.s_addr & mask4->sin_addr.s_addr;
+  } else if (ipAddress->sa_family == AF_INET6 &&
+             subnetMask->sa_family == AF_INET6) {
+    struct sockaddr_in6 *ip6 = (struct sockaddr_in6 *)ipAddress;
+    struct sockaddr_in6 *mask6 = (struct sockaddr_in6 *)subnetMask;
+    struct sockaddr_in6 *network6 = (struct sockaddr_in6 *)networkAddress;
+
+    network6->sin6_family = AF_INET6;
+    for (int i = 0; i < 16; i++) {
+      network6->sin6_addr.s6_addr[i] =
+          ip6->sin6_addr.s6_addr[i] & mask6->sin6_addr.s6_addr[i];
+    }
+  } else {
+    free(networkAddress);
+    return NULL;
+  }
+  return networkAddress;
+}
+
+// Calculates the Brodcast address for a given IP Address and subnet mask
+struct sockaddr *calculateBroadcastAddress(struct sockaddr *ipAddress,
+                                           struct sockaddr *subnetMask) {
+  if (!ipAddress || !subnetMask)
+    return NULL;
+
+  struct sockaddr *broadcastAddress = malloc(sizeof(struct sockaddr));
+  if (!broadcastAddress)
+    return NULL;
+
+  if (ipAddress->sa_family == AF_INET && subnetMask->sa_family == AF_INET) {
+    struct sockaddr_in *ip4 = (struct sockaddr_in *)ipAddress;
+    struct sockaddr_in *mask4 = (struct sockaddr_in *)subnetMask;
+    struct sockaddr_in *broadcast4 = (struct sockaddr_in *)broadcastAddress;
+
+    broadcast4->sin_family = AF_INET;
+    broadcast4->sin_addr.s_addr =
+        ip4->sin_addr.s_addr | ~mask4->sin_addr.s_addr;
+  } else if (ipAddress->sa_family == AF_INET6 &&
+             subnetMask->sa_family == AF_INET6) {
+    struct sockaddr_in6 *ip6 = (struct sockaddr_in6 *)ipAddress;
+    struct sockaddr_in6 *mask6 = (struct sockaddr_in6 *)subnetMask;
+    struct sockaddr_in6 *broadcast6 = (struct sockaddr_in6 *)broadcastAddress;
+
+    broadcast6->sin6_family = AF_INET6;
+    for (int i = 0; i < 16; i++) {
+      broadcast6->sin6_addr.s6_addr[i] =
+          ip6->sin6_addr.s6_addr[i] | ~mask6->sin6_addr.s6_addr[i];
+    }
+  } else {
+    free(broadcastAddress);
+    return NULL;
+  }
+  return broadcastAddress;
+}
+
 // Parses the Network Interface Abstaction
 NetworkInterface getInterfaceType(const char *interfaceName) {
   NetworkInterface rtn;

@@ -6,7 +6,7 @@
 NetworkInfo *scan(void) {
   struct ifaddrs *ifap;
   NetworkInfo *head = NULL;
-  NetworkInfo *Next = NULL;
+  NetworkInfo *next = NULL;
 
   char buffer[BUFFER_SIZE];
   char netmask_buffer[BUFFER_SIZE];
@@ -22,11 +22,11 @@ NetworkInfo *scan(void) {
     if (addr_str != NULL) {
       NetworkInfo *info = malloc(sizeof(NetworkInfo));
       if (head != NULL) {
-        Next->next = info;
-        Next = info;
+        next->next = info;
+        next = info;
       } else {
         head = info;
-        Next = info;
+        next = info;
       }
       info->interface = getInterfaceType(it->ifa_name);
       strncpy(info->interfaceName, it->ifa_name,
@@ -34,8 +34,13 @@ NetworkInfo *scan(void) {
       info->interfaceName[sizeof(info->interfaceName) - 1] = '\0';
       info->ipAddress = it->ifa_addr;
       info->subnetMask = it->ifa_netmask;
+      info->networkAddress =
+          calculateNetworkAddress(info->ipAddress, info->subnetMask);
+      info->broadcastAddress =
+          calculateBroadcastAddress(info->ipAddress, info->subnetMask);
     }
   }
+  next->next = NULL;
   freeifaddrs(ifap);
   printf("\n-----------------------\n");
   return head;

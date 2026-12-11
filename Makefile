@@ -1,6 +1,6 @@
 NAME				:= NetDiscover
 COMPILER		:= cc
-CFLAGS			:= -Wall -Werror -Wextra -Wpedantic -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-but-set-variable
+CFLAGS			:= -Wall -Werror -Wextra -Wpedantic -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-but-set-variable -g
 INCLUDE_DIR := -Iinc/
 
 
@@ -40,6 +40,5 @@ clean:
 
 fclean: clean
 	rm $(NAME)
-	docker rmi valgrind:1.0
 
 .PHONY: all clean flcean

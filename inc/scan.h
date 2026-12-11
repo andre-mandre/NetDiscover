@@ -26,6 +26,8 @@ typedef struct s_network_info {
   char interfaceName[MAX_INTERFACE_NAME_LENGTH]; // Mostly for debugging!
   struct sockaddr *ipAddress;
   struct sockaddr *subnetMask;
+  struct sockaddr *networkAddress;
+  struct sockaddr *broadcastAddress;
   struct s_network_info *next;
 } NetworkInfo;
 
@@ -36,3 +38,7 @@ NetworkInfo *scan(void);
 NetworkInterface getInterfaceType(const char *interfaceName);
 void printInterfaceType(const NetworkInterface *iface);
 int cleanNetworkInfo(NetworkInfo *head);
+struct sockaddr *calculateNetworkAddress(struct sockaddr *ipAddress,
+                                         struct sockaddr *subnetMask);
+struct sockaddr *calculateBroadcastAddress(struct sockaddr *ipAddress,
+                                           struct sockaddr *subnetMask);

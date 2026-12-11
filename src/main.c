@@ -2,26 +2,30 @@
 #include <_stdio.h>
 #include <main.h>
 #include <stdio.h>
+#include <sys/socket.h>
 
 #define BUFFER_SIZE 1024
 
 int main(void) {
   char buf_1[BUFFER_SIZE];
-  char buf_2[BUFFER_SIZE];
 
   printf("Starting!");
   NetworkInfo *head = scan(); // Scan for available interfaces on the host
-  if (!head)
-    return 1;
-  printf("Avaliable Networks for scanning...\n");
+
+  struct sockaddr *net = NULL;
+  const char *select[4];
+  int i = 0;
   for (NetworkInfo *it = head; it != NULL; it = it->next) {
-    printf("IP-Address: %s\n",
-           convert_sockaddr(it->ipAddress, buf_1, BUFFER_SIZE));
-    printf("Subnet-Mask: %s\n",
-           convert_sockaddr(it->subnetMask, buf_2, BUFFER_SIZE));
-    printInterfaceType(&it->interface);
-    printf("Iface-Plain: %s", it->interfaceName);
-    printf("\n\n");
+
+    if ((net = calculateNetworkAddress(it->ipAddress, it->subnetMask)) &&
+        it->interface.type == IFACE_EN) {
+      const char *tmp = convert_sockaddr(net, buf_1, BUFFER_SIZE);
+      select[i++] = tmp;
+      if (i == 4)
+        break;
+    }
   }
-  printf("\n\n");
+  for (int i = 0; i < 4; i++) {
+    printf("Test: %s\n", select[i]);
+  }
 }
