@@ -11,8 +11,9 @@ OBJS_DIR					:= objs/
 
 ENVIRONMENT_FILES	:= $(addprefix environment/, scan.c parser.c)
 HELPER_FILES			:= $(addprefix helper/, convert.c)
+SELECT_ENGINE_FILES	:= $(addprefix select-engine/, tui.c)
 
-MELTING_POT			:= $(BASE_FILE) $(ENVIRONMENT_FILES) $(HELPER_FILES)
+MELTING_POT			:= $(BASE_FILE) $(ENVIRONMENT_FILES) $(HELPER_FILES) $(SELECT_ENGINE_FILES)
 
 SRCS							:= $(addprefix $(SRC_DIR), $(MELTING_POT))
 
@@ -40,6 +41,5 @@ clean:
 
 fclean: clean
 	rm $(NAME)
-	docker rmi valgrind:1.0
 
 .PHONY: all clean flcean

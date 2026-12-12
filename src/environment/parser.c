@@ -13,7 +13,7 @@ struct sockaddr *calculateNetworkAddress(struct sockaddr *ipAddress,
   if (!ipAddress || !subnetMask)
     return NULL;
 
-  struct sockaddr *networkAddress = malloc(sizeof(struct sockaddr));
+  struct sockaddr *networkAddress = calloc(1, sizeof(struct sockaddr_storage));
   if (!networkAddress)
     return NULL;
 
@@ -48,7 +48,8 @@ struct sockaddr *calculateBroadcastAddress(struct sockaddr *ipAddress,
   if (!ipAddress || !subnetMask)
     return NULL;
 
-  struct sockaddr *broadcastAddress = malloc(sizeof(struct sockaddr));
+  struct sockaddr *broadcastAddress =
+      calloc(1, sizeof(struct sockaddr_storage));
   if (!broadcastAddress)
     return NULL;
 

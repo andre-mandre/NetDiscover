@@ -34,6 +34,9 @@ typedef struct s_network_info {
 // scan.c
 NetworkInfo *scan(void);
 
+// select-engine/tui.c
+NetworkInfo *selectNetwork(NetworkInfo *head);
+
 // parser.c
 NetworkInterface getInterfaceType(const char *interfaceName);
 void printInterfaceType(const NetworkInterface *iface);
