@@ -10,7 +10,5 @@
 int main(void) {
   NetworkInfo *head = scan(); // Scan for available interfaces on the host
   NetworkInfo *selected = selectNetwork(head);
-  char buf[INET6_ADDRSTRLEN];
-  printf("Selected\n----------\n%s\n",
-         convert_sockaddr(selected->networkAddress, buf, INET6_ADDRSTRLEN));
+  runEngineOnNetwork(selected);
 }

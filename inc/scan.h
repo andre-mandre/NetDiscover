@@ -46,3 +46,6 @@ struct sockaddr *calculateNetworkAddress(struct sockaddr *ipAddress,
                                          struct sockaddr *subnetMask);
 struct sockaddr *calculateBroadcastAddress(struct sockaddr *ipAddress,
                                            struct sockaddr *subnetMask);
+
+// core-engine/engine.c
+void runEngineOnNetwork(NetworkInfo *network);

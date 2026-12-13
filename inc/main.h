@@ -2,7 +2,9 @@
 
 #define BUFFER_SIZE 1024
 
+#include <fcntl.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -19,3 +21,5 @@
 
 const char *convert_sockaddr(const struct sockaddr *sa, char *buf,
                              size_t buflen);
+
+char *ft_itoa(int n);
