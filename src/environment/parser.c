@@ -120,6 +120,7 @@ char *ifaceEnumToString(const InterfaceType iface_type) {
   case IFACE_OTHER:
     return "other/not known";
   }
+  return NULL;
 }
 
 void printInterfaceType(const NetworkInterface *iface) {

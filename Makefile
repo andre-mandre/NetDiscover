@@ -12,7 +12,7 @@ OBJS_DIR					:= objs/
 ENVIRONMENT_FILES	:= $(addprefix environment/, scan.c parser.c)
 HELPER_FILES			:= $(addprefix helper/, convert.c)
 SELECT_ENGINE_FILES	:= $(addprefix select-engine/, tui.c)
-CORE_ENINE_FILES		:= $(addprefix core-engine/, engine.c)
+CORE_ENINE_FILES		:= $(addprefix core-engine/, passive/bsp_capture.c)
 
 MELTING_POT			:= $(BASE_FILE) $(ENVIRONMENT_FILES) $(HELPER_FILES) $(SELECT_ENGINE_FILES) $(CORE_ENINE_FILES)
 
